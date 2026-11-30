@@ -1,0 +1,14 @@
+# Динамические надписи и варианты пунктуации из Dialogue Database
+It doesn't seem that bad. I think he's faking it.=Не выглядит так уж плохо. По-моему, он притворяется.
+Fullscreen Borderless=Без рамки
+Fullscreen=Полный экран
+Off=Выкл.
+V 1.01.01=Версия 1.01.01
+<color\=#32e79a>V 1.01.01=<color\=#32e79a>Версия 1.01.01
+v1.0.4=Версия 1.0.4 || size=75%
+v1.0.6=Версия 1.0.6 || size=75%
+v1.0.8=Версия 1.0.8 || size=75%
+It worked...?=Получилось...?
+The odour, reminiscent of wet dog and dirty socks, is masked by overwhelming amounts of soy sauce.=Запах мокрой псины и грязных носков перебивает обилие соевого соуса.
+MAMA=МАМА
+MOM=МАМА

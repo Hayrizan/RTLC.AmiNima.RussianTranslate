@@ -1,0 +1,9 @@
+# Font-size corrections for Russian texts longer than the original English layout.
+# These entries override the base translations and shrink the font so the text
+# fits the original UI geometry (save-screen headers, save-slot labels).
+# Tune the percentages if the layout still clips: lower = smaller text.
+Autosaves=Автосохранения || size=90%
+Manual Saves=Ручные сохранения || size=90%
+Manual saves=Ручные сохранения || size=90%
+Autosave=Автосохранение || size=70%
+Last Save=Последнее сохранение || size=70%

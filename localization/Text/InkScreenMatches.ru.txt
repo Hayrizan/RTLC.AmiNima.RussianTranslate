@@ -1,0 +1,42 @@
+# Additional Ink screen variable translations matched against NeoLoc.
+<br><br>You look deeply into your flesh.=<br><br>Ты пристально вглядываешься в собственную плоть.
+<br><br>Knives cut through your skin, she pries the flesh open with a pair of tongs.=<br><br>Ножи режут кожу, она раздвигает плоть щипцами.
+<br><br>It runs from your fins up the to the back of your head.=<br><br>Это тянется от твоих плавников до самого затылка.
+<br><br>I want you to eat yourself, Nima.=<br><br>Я хочу, чтобы ты съела саму себя, Нима.
+<br><br>You recreate your memory in her mind.=<br><br>Ты воссоздаёшь своё воспоминание в её разуме.
+<br><br>You thrash inside the brain.=<br><br>Ты мечешься внутри мозга.
+<br><br>You want to escape.=<br><br>Ты хочешь вырваться.
+<br><br>She will kill you.=<br><br>Она убьёт тебя.
+It’s an uncanny sensation, going from pulling to being the one pulled out.=Жуткое ощущение — только что ты тянула сама, а теперь вытягивают тебя.
+You feel untethered and soggy. Fear seizes you as you realize your eyes aren’t working the way you’re used to. Everything is blurred and abstracted.=Ты чувствуешь себя лишённой опоры, размокшей. Тебя охватывает страх, когда ты понимаешь, что глаза больше не видят как раньше. Всё размыто и бесформенно.
+You try to move and make sense of your surroundings but your entire body is welded together.=Ты пытаешься пошевелиться и понять, где находишься, но всё твоё тело словно спаяно воедино.
+You open your mouth to speak and the only thing you muster up is a wretched, little cough.=Ты открываешь рот, чтобы заговорить, но выдавливаешь лишь жалкий слабый кашель.
+All you can do is look up.=Остаётся лишь смотреть вверх.
+You see a mangled, gaping monstrosity and you recognize yourself.=Ты видишь изуродованное чудовище с зияющими ранами и узнаёшь в нём себя.
+Blood drips from an eye socket like viscous tears onto your paralyzed body.=Кровь капает из глазницы, словно вязкие слёзы, на твоё парализованное тело.
+You’re desperate for something - for someone to blame for your state of helplessness, but you were holding the knife the entire time.=Тебе отчаянно хочется обвинить кого-то в своей беспомощности — но нож всё это время держала ты сама.
+The hand that holds you is still slick with your mother’s brain matter and blood.=Рука, которая тебя держит, всё ещё скользкая от крови и мозговой ткани твоей матери.
+It brings you a sick relief to realize you don’t feel guilt for what you’ve done to her.=Ты с болезненным облегчением понимаешь, что не чувствуешь вины за то, что сделала с ней.
+Guilt wouldn’t help the situation anyways.=Чувство вины всё равно ничего бы не исправило.
+It’s nice though, to be left with no options.=И всё же приятно, когда выбора больше нет.
+So you lay there - an infant breathing its last breath before it even understands it’s alive. You let yourself be cradled in the palm of your own hand.=Так ты и лежишь — младенец, делающий последний вздох, ещё не успев понять, что жив. Ты позволяешь баюкать себя на собственной ладони.
+It’s nice to finally stop running=Как хорошо наконец перестать убегать.
+Death was something that came naturally to you, but you always crawled back.=Смерть давалась тебе легко, но ты всегда выползала обратно.
+You do not think about it when you wake up, as you have many times before, in your mother’s arms.=Ты не думаешь об этом, просыпаясь, как уже много раз бывало, на руках у матери.
+For a moment, you were elated. All the pain, all the trials and humiliation was worth it if it meant you could be free.=На мгновение тебя охватило ликование. Вся боль, все испытания и унижения стоили того, если это означало, что ты сможешь обрести свободу.
+Then you see your malformed, premature self in your mother’s eyes, and you do not recognize your body.=Потом ты видишь в глазах матери своё уродливое, недоношенное отражение — и не узнаёшь собственное тело.
+Panic seizes your heart as you are confronted with your mother’s hateful and disgusted gaze.=Сердце сжимает паника, когда ты встречаешься с полным ненависти и отвращения взглядом матери.
+You feel yourself lifted, and witnessing the scale of everything makes you dizzy.=Ты чувствуешь, как тебя поднимают, и от огромных размеров всего вокруг кружится голова.
+She confines you, helpless, in a jar atop the sink. Worse than her hatred was her dismissal.=Она запирает тебя, беспомощную, в банке на раковине. Хуже её ненависти было лишь её пренебрежение.
+You try to scream, push the glass to the edge and break free, but your limbs and jaw are missing. You wish you could cry.=Ты пытаешься закричать, дотолкать банку до края и вырваться, но у тебя нет ни конечностей, ни челюсти. Как хочется заплакать.
+You watch as she rushes back to the tub, voice raising in desperation.=Ты смотришь, как она бросается обратно к ванне, срываясь на отчаянный крик.
+You can’t make out what she’s saying, it’s all garbled and the sound hurts your ears.=Ты не можешь разобрать её слов: всё сливается в гул, режущий уши.
+You have a strange sense of vertigo when you see yourself in the tub, lifeless, head bowed and unmoving.=У тебя странно кружится голова при виде собственного тела в ванне: безжизненного, со склонённой головой, неподвижного.
+You feel nauseous with the realization that you’ve paid for your freedom with your life.=Тебя тошнит от осознания, что за свою свободу ты заплатила жизнью.
+As you watch the scene play out in front of you, your vision blurs and your breathing stalls with each laborious inhale.=Пока ты смотришь на происходящее, перед глазами всё плывёт, а дыхание обрывается на каждом тяжёлом вдохе.
+You're scared. You don’t want to die.=Тебе страшно. Ты не хочешь умирать.
+The last thing you feel is a desire to be held by your mother again.=Последнее, что ты чувствуешь, — желание снова оказаться в объятиях матери.
+<size\=75%>Why are we in the basement?=<size\=75%>Почему мы в подвале?
+<i><size\=75%>(What are you doing... What is that squirming on my cheek!?)=<i><size\=75%>(Что ты делаешь... Что это шевелится у меня на щеке?!)
+<i>(Mom... NO! please, I'm still alive!)=<i>(Мама... НЕТ! Пожалуйста, я ещё жива!)
+<size\=75%>(Mom...)=<size\=75%>(Мама...)
