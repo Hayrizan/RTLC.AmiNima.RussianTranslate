@@ -22,7 +22,7 @@ Happy	Счастье
 Lonely	Одиночество
 Work	Работа
 School	Школа
-Congee	Рисовая каша
+Congee	Конджи
 Fossil	Окаменелость
 Life	Жизнь
 Corpse	Труп
@@ -124,7 +124,7 @@ Infect	Заражение
 Safety	Безопасность
 Fish Tank	Аквариум
 Shame	Стыд
-Ruin	Разрушение
+Ruin	Крах
 Mind	Разум
 Body	Тело
 Bastard	Ублюдок
@@ -138,7 +138,7 @@ Judgement	Осуждение
 Self-Loathe	Ненависть к себе
 Monster	Монстр
 Responsibility	Ответственность
-Dream	Сновидение
+Dream	Грёзы
 Memory	Память
 Plant	Растение
 Waterboarding	Пытка водой
@@ -199,7 +199,7 @@ Miss Tomato	Мисс Томат
 Tomato Garden	Томатный сад
 Cocoa Boy	Какао-мальчик
 Jack-o-Mantern	Джек-о-Мантерн
-Tomato Pop	Томатная газировка
+Tomato Pop	Папа Томат
 Durian Boy	Дуриановый мальчик
 Water Chestnut Boy	Мальчик-водяной каштан
 Kelp Boy	Мальчик-ламинария
@@ -207,7 +207,7 @@ Banana Boy	Банановый мальчик
 Single Cherry Boy	Одинокий вишнёвый мальчик
 Pear Boy	Грушевый мальчик
 Apple Boy	Яблочный мальчик
-Congee Kid	Малыш-рисовая кашка
+Congee Kid	Малыш Конджи
 Ginkgo Gramp	Дедушка гинкго
 Pomegranate Prince	Гранатовый принц
 Rotten Apple Boy	Гнилой яблочный мальчик
@@ -232,9 +232,9 @@ Rice Boy	Рисовый мальчик
 Lychee Boy	Личи-мальчик
 Orange Boy	Апельсиновый мальчик
 Tomato Olson	Томат Олсон
-Elder Prune	Старый чернослив
+Elder Prune	Старейшина Чернослив
 Tomato Pup	Томатный щенок
-Koi Boy	Карповый мальчик
+Koi Boy	Мальчик-карп кои
 Broccoli Boy	Брокколи-мальчик
 Yew Boy	Тисовый мальчик
 Ripened Boy	Созревший мальчик
@@ -291,7 +291,7 @@ Dr. Teeth	Доктор Зубы
 Bat Boy	Мальчик-бита
 Black Berry Boy	Ежевичный мальчик
 Ghost Pepper Boy	Мальчик-перец-призрак
-Seed Boy	Семенной мальчик
+Seed Boy	Мальчик-семечко
 Aloe Boy	Алоэ-мальчик
 Papaw Tomato	Дедушка Томат
 Steak Boy	Стейковый мальчик
@@ -484,3 +484,13 @@ Veil	Завеса
 Vengeance	Месть
 Worm in the Apple	Червь в яблоке
 You	Ты
+Heat	Жар
+Stress	Стресс
+Relinguishment	Отречение
+METEMPSYCHOSIS	Метемпсихоз
+Imprisonment	Заточение
+Tyranny	Тирания
+Injustice	Несправедливость
+Denial	Отрицание
+Void Boy	Мальчик-пустота
+Morality	Мораль

@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net472</TargetFramework>
+    <Version>2.1.13</Version>
     <AssemblyName>RTLC.AmINima.RussianTranslation</AssemblyName>
     <RootNamespace>RTLC.AmINima.RussianTranslation</RootNamespace>
     <LangVersion>7.3</LangVersion>
@@ -9,6 +10,22 @@
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
   </PropertyGroup>
+
+  <PropertyGroup>
+    <RTLCVideoBundle Condition="'$(RTLCVideoBundle)' == ''">$(MSBuildProjectDirectory)\..\..\localization\Video\rtlc-video.bundle</RTLCVideoBundle>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\localization\Textures\ApprovedDrawings\approved-drawings.bc3" LogicalName="RTLC.AmINima.RussianTranslation.approved-drawings.bc3" />
+    <EmbeddedResource Include="..\..\localization\Textures\ApprovedCask\frame1.png" LogicalName="RTLC.AmINima.RussianTranslation.cask.frame1.png" />
+    <EmbeddedResource Include="..\..\localization\Textures\ApprovedCask\frame2.png" LogicalName="RTLC.AmINima.RussianTranslation.cask.frame2.png" />
+    <EmbeddedResource Include="..\..\localization\Textures\ApprovedCask\frame3.png" LogicalName="RTLC.AmINima.RussianTranslation.cask.frame3.png" />
+    <EmbeddedResource Include="..\..\localization\Textures\ApprovedScenes\approved-scenes.raw" LogicalName="RTLC.AmINima.RussianTranslation.approved-scenes.raw" />
+    <EmbeddedResource Include="$(RTLCVideoBundle)" LogicalName="RTLC.AmINima.RussianTranslation.rtlc-video.bundle" />
+    <EmbeddedResource Include="..\..\localization\Embedded\Release1024.ru.txt" LogicalName="RTLC.AmINima.RussianTranslation.release1024.aliases.txt" />
+  </ItemGroup>
+  <Target Name="RequireVideoBundle" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('$(RTLCVideoBundle)')" Text="A compiled rtlc-video.bundle is required. See localization/Video/README_RU.md or set RTLCVideoBundle." />
+  </Target>
 
   <ItemGroup>
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net472" Version="1.0.3" PrivateAssets="all" />
@@ -49,6 +66,10 @@
     </Reference>
     <Reference Include="UnityEngine.IMGUIModule">
       <HintPath>$(GameManagedPath)\UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.AnimationModule">
+      <HintPath>$(GameManagedPath)\UnityEngine.AnimationModule.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="UnityEngine.AssetBundleModule">

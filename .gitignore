@@ -21,3 +21,15 @@ dist/
 # OS generated files
 .DS_Store
 Thumbs.db
+
+# Local-only work and generated releases
+/audit/
+/release/
+/github-public/
+*.zip
+*.bundle
+*.pack
+*.wem
+*.wav
+*.mp3
+*.mp4

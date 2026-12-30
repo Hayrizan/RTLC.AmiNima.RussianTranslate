@@ -1,0 +1,72 @@
+{
+  "schema": 2,
+  "profile": "2.1.8-embedded-video",
+  "codec": "VP8",
+  "audio_tracks": 0,
+  "path_id_reference": {
+    "steam_build": 27469930,
+    "asset_file": "sharedassets2.assets",
+    "runtime_lookup": "VideoClip.name (not PathID)"
+  },
+  "release_zip": "audit/release-20261215/integration-217/RTLC.AmINima.RussianTranslate.2.1.7-RC1.zip",
+  "release_zip_sha256": "0349f427ce045ff635577d18f7729fb6e1cf8e0be47fae67bf50f7b271b603ee",
+  "bundle_in_zip": "BepInEx/plugins/RTLC.AmINima.RussianTranslation/rtlc-video.bundle",
+  "bundle_sha256": "5f587b165d592b60ca9dcae9a60234cde5133f0c3bf6de77eab8d09cc5eaeb02",
+  "clips": [
+    {
+      "name": "Dream_Intro",
+      "game_path": "Assets/Video/Dream_Intro.webm",
+      "path_id_reference": 4429,
+      "frames": 454,
+      "fps": 30,
+      "source": {
+        "file": "Dream_Intro.webm",
+        "bytes": 24927180,
+        "sha256": "0527885fcfeed105d36feaba82b7a7dde2e09523be0fa9172e4e58e429c23c94",
+        "origin": "../Am I Nima - Video Translation/ru-final/Dream_Intro.webm"
+      }
+    },
+    {
+      "name": "Dream_1_FossilLife",
+      "game_path": "Assets/Video/Dream_1_FossilLife.webm",
+      "path_id_reference": 4436,
+      "frames": 506,
+      "fps": 24,
+      "source": {
+        "file": "Dream_1_FossilLife.webm",
+        "origin": "audit/release-20261215/video/fossil-poster-r2/Dream_1_FossilLife.webm",
+        "bytes": 15914380,
+        "sha256": "2e98770c7a98fee91e08cfe2e9a568c914716ddb4e803ee05b4b1f97f02b457b",
+        "reason": "Исправлен плакат в начале сна: «Ну и кит с ним!»."
+      }
+    },
+    {
+      "name": "Dream_2_HomeJudgement",
+      "game_path": "Assets/Video/Dream_2_HomeJudgement.webm",
+      "path_id_reference": 4417,
+      "frames": 491,
+      "fps": 24,
+      "source": {
+        "file": "Dream_2_HomeJudgement.webm",
+        "origin": "../Am I Nima - Video Translation/ru-work/home-terminology/Dream_2_HomeJudgement.webm",
+        "bytes": 13974615,
+        "sha256": "2b1cd5e75e379b67e7c03aff25467eed3f84cbb7b86eba624b7349ce081c6530",
+        "reason": "Исправлена терминология: «Осуждение» и «Крах»."
+      }
+    },
+    {
+      "name": "Dream_3_EscapeMartyr",
+      "game_path": "Assets/Video/Dream_3_EscapeMartyr.webm",
+      "path_id_reference": 4455,
+      "frames": 460,
+      "fps": 24,
+      "source": {
+        "file": "Dream_3_EscapeMartyr.webm",
+        "bytes": 13899097,
+        "sha256": "4e9f6902b5a5e947094717eceb53bff19db55a07592ffee67249477d26006637",
+        "origin": "../Am I Nima - Video Translation/ru-final/Dream_3_EscapeMartyr.webm"
+      }
+    }
+  ],
+  "source_profile": "Latest four verified game clips from RC1"
+}

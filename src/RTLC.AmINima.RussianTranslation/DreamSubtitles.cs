@@ -76,7 +76,7 @@ namespace RTLC.AmINima.RussianTranslation
                     Players.RemoveAt(i);
                     continue;
                 }
-                if (!player.isPlaying)
+                if (!player.isPlaying || VideoBridge.IsLocalizedClip(player.clip))
                     continue;
 
                 double time = player.time;

@@ -1,44 +1,34 @@
 # RTLC.AmiNima.RussianTranslate
 
-Русификатор полной Steam-версии **Am I Nima 1.0.8** для Windows x64. Перевод и адаптация — RTLC TEAM. Плагин работает через BepInEx 5.
+Русификатор **Am I Nima** для Steam (Windows x64) от **RTLC TEAM**. Работает через BepInEx 5.
+
+## Скачать
+
+[Русификатор 2.1.13 (ZIP)](https://github.com/Hayrizan/RTLC.AmiNima.RussianTranslate/releases/tag/v2.1.13) для игры **1.0.24**, Steam Build ID **27469930**. В архиве уже есть BepInEx 5.4.23.6, актуальные DLL, текстуры, видеовставки и дополнительные файлы.
+
+## Обновление от 30.12.2026
+
+- Локализованы четыре сюжетные видеовставки: вступление и три сна. Текст в кадре перерисован с сохранением оригинального визуального стиля.
+- Локализованы 103 дополнительные текстуры, включая надписи сцен, рисунки и кадры концовок (всего 132 целевых текстуры с ранее переведёнными).
+- Переведены новые и изменённые диалоги актуальной версии игры 1.0.24, исправлены отдельные формулировки и терминология.
+- В качестве бонуса сохранены две стартовые русские реплики Аннабель. Полной русской озвучки нет; остальной звук оригинальный.
 
 ## Установка
 
-Распакуйте готовый архив с BepInEx в папку с `Am I Nima.exe`. Если русификатор уже установлен, сначала перенесите его прежнюю папку за пределы игры. Запустите игру через Steam и при необходимости выберите «Русский» в настройках языка.
+1. Закройте игру. Откройте Steam → Am I Nima → Управление → Просмотреть локальные файлы.
+2. Перед обновлением сделайте резервную копию прежней папки плагина и двух оригинальных WEM (пути указаны в `README-RU.txt` внутри ZIP).
+3. Распакуйте весь ZIP в папку с `Am I Nima.exe`, подтвердив замену файлов при обновлении.
+4. Запустите игру через Steam. Для диагностики проверьте `BepInEx/LogOutput.log`.
 
-При ручной установке разместите `RTLC.AmINima.RussianTranslation.dll` и `rtlc.bundle` в `BepInEx/plugins/RTLC.AmINima.RussianTranslation/`. Журнал запуска находится в `BepInEx/LogOutput.log`.
+Не требуется вручную добавлять `rtlc-video.bundle`: видеовставки встроены в DLL. Рядом с DLL должны находиться `rtlc.bundle` и `rtlc-approved-textures.pack`. Не удаляйте сохранения.
 
-## Структура
+## Исходники
 
-- `src/` — плагин BepInEx и адаптация интерфейса.
-- `localization/` — словари, таблицы, текстуры и субтитры к оригинальным роликам.
-- `tools/` — сборщик бандла и проверки Ink, диалогов и сохранений.
+- `src/` - исходный код плагина BepInEx версии 2.1.13.
+- `localization/` - словари, таблицы, подтверждённые локализованные текстуры и четыре WebM.
+- `tools/` - утилиты сборки и проверок.
+- [Сборка из исходников](docs/BUILD.md), [история изменений](docs/CHANGELOG.md), [проверенные данные релиза](docs/release-2.1.13.json).
 
-## Сборка
+Видеофайлы в исходниках не содержат аудиодорожек: в игре их штатный звук проигрывается отдельно через Wwise. Ресурсы, содержащие оригинальные материалы игры, не являются самостоятельной игрой. Требуется легальная установленная копия Am I Nima. Steam Deck и другие сборки не проверены. Во втором дне одна рукописная реплика может отображаться на английском; проверка остальных сюжетных веток продолжается.
 
-Установите .NET SDK, Am I Nima и BepInEx 5 для Windows x64. DLL Unity и BepInEx берутся из локальной установки.
-
-```powershell
-dotnet build src/RTLC.AmINima.RussianTranslation -c Release "-p:GameManagedPath=D:\Games\Am I Nima\Am I Nima_Data\Managed" "-p:BepInExCore=D:\Games\Am I Nima\BepInEx\core"
-```
-
-Для бандла создайте отдельный проект Unity 2022.3.62f2. Скопируйте `tools/BuildRTLCBundle.cs` в `Assets/Editor/` и подготовьте ресурсы:
-
-| Источник | Путь в Unity |
-|---|---|
-| `localization/Textures/` | `Assets/Textures/` |
-| `localization/translations.txt` | `Assets/Text/translations.txt` |
-| `localization/Text/` | `Assets/RTLCData/text/` |
-| `localization/Tables/*.tsv` | `Assets/RTLCData/tables/*.tsv.bytes` |
-| `localization/DreamSubtitles.ru.tsv` | `Assets/RTLCData/DreamSubtitles.ru.tsv.bytes` |
-| Локальные шрифты с кириллицей | `Assets/RTLCData/fonts/`, добавьте `.bytes` после `.ttf` или `.otf` |
-
-Шрифты для сопоставления по имени: DMSerifDisplay-Regular.ttf, MontserratBold-p781R.otf, MontserratRegular-RpK6l.otf, Nima.ttf, orange kid.ttf, SimSun.ttf и ZenKakuGothicNew-Regular.ttf. Файлы шрифтов берутся из вашей локальной рабочей копии.
-
-Запустите Unity с параметром `-executeMethod BuildRTLCBundle.Run`. Результат — `RTLCOutput/rtlc.bundle`.
-
-## Проверки
-
-Сборка проверена с установленной Steam-версией. В игре проверены запуск, загрузка сохранения, осмотр предметов и возврат через меню паузы. Переход после смерти Нимы пока не подтверждён прохождением в Unity.
-
-[Версия для демо](https://github.com/Hayrizan/RTLC.AmiNima.RussianTranslate.Demo) · [RTLC TEAM](https://t.me/RTLC_Team)
+[RTLC TEAM](https://t.me/RTLC_News) · [Boosty](https://boosty.to/rtlc)

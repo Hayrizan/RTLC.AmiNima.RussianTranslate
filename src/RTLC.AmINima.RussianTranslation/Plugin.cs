@@ -27,7 +27,7 @@ namespace RTLC.AmINima.RussianTranslation
     {
         public const string PluginGuid = "rtlc.aminima.russiantranslation";
         public const string PluginName = "RTLC Am I Nima Russian Translation";
-        public const string PluginVersion = "2.1.5";
+        public const string PluginVersion = "2.1.13";
 
         internal static Plugin Instance { get; private set; }
         internal static ManualLogSource Log { get; private set; }
@@ -66,6 +66,7 @@ namespace RTLC.AmINima.RussianTranslation
             EnsureTemplateFiles();
             TranslationStore.Initialize(_pluginDirectory, this);
             _harmony = new Harmony(PluginGuid);
+            VoiceBridge.Initialize(Config, _harmony, _pluginDirectory, Logger);
             FullGameTables.Initialize(_pluginDirectory, TryPatch);
             if (FullGameTables.IsAvailable)
             {
@@ -79,7 +80,11 @@ namespace RTLC.AmINima.RussianTranslation
                 true,
                 "SimSun.ttf",
                 true);
+            ApprovedDrawings.Initialize(TextureDeveloperMode.Value);
+            ApprovedCask.Initialize(TextureDeveloperMode.Value);
+            ApprovedScenes.Initialize(TextureDeveloperMode.Value);
             TextureBridge.Initialize(Path.Combine(_pluginDirectory, "Textures"), TextureDeveloperMode.Value);
+            ApprovedEndingTextures.Initialize(_pluginDirectory, TextureDeveloperMode.Value);
             VideoBridge.Initialize();
             DreamSubtitles.Load(_pluginDirectory);
 
@@ -99,6 +104,10 @@ namespace RTLC.AmINima.RussianTranslation
             if (TextDeveloperMode != null && TextDeveloperMode.Value)
                 Logger.LogInfo("Russian translation component destroyed.");
             SceneManager.sceneLoaded -= OnSceneLoaded;
+            ApprovedScenes.Shutdown();
+            ApprovedCask.Shutdown();
+            ApprovedDrawings.Shutdown();
+            ApprovedEndingTextures.Shutdown();
             if (_harmony != null)
             {
                 _harmony.UnpatchSelf();
@@ -112,6 +121,9 @@ namespace RTLC.AmINima.RussianTranslation
 
         private void Update()
         {
+            ApprovedCask.Recover();
+            ApprovedScenes.Pump();
+            ApprovedEndingTextures.Pump();
             if (Input.GetKeyDown(KeyCode.F7))
                 _textDisplayAudit.Toggle(Paths.BepInExRootPath);
 
@@ -394,7 +406,8 @@ namespace RTLC.AmINima.RussianTranslation
                 case "Жизнь     Окаменелость": first = "Жизнь"; second = "Окаменелость"; return true;
                 case "Дом    Осуждение": first = "Дом"; second = "Осуждение"; return true;
                 case "Руина     Наказание":
-                case "Разрушение     Наказание": first = "Разрушение"; second = "Наказание"; return true;
+                case "Разрушение     Наказание":
+                case "Крах     Наказание": first = "Крах"; second = "Наказание"; return true;
                 case "Побег     Мученик": first = "Побег"; second = "Мученик"; return true;
                 default: return false;
             }
@@ -805,6 +818,7 @@ namespace RTLC.AmINima.RussianTranslation
                 builder.AppendLine("# Тип настройки: KeyCode");
                 builder.AppendLine("# Значение по умолчанию: F6");
                 builder.AppendLine("ReloadTranslationsKey = " + ReloadTranslationsKey.Value);
+                VoiceBridge.AppendConfig(Config, builder);
                 File.WriteAllText(Config.ConfigFilePath, builder.ToString(), new UTF8Encoding(false));
             }
             catch (Exception ex)
@@ -847,12 +861,15 @@ namespace RTLC.AmINima.RussianTranslation
             RefreshAllTexts("Initial.Immediate", false);
             yield return null;
             RefreshAllTexts("Initial", false);
-            yield return new WaitForSeconds(0.5f);
+            yield return new WaitForSecondsRealtime(0.5f);
             RefreshAllTexts("Initial.Delay", false);
+            ApprovedEndingTextures.BeforeAddressableCallback();
         }
 
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
+            ApprovedCask.DiscoverLoaded();
+            ApprovedScenes.RefreshLoaded();
             ApplyTextureReplacements("SceneLoaded." + scene.name + ".Immediate", true);
             ApplyVideoReplacements("SceneLoaded." + scene.name + ".Immediate", true);
             if (scene.name == "MainScene")
@@ -867,18 +884,36 @@ namespace RTLC.AmINima.RussianTranslation
                 return;
             }
             _refreshQueued = true;
-            StartCoroutine(RefreshNextFrames(reason));
+            try
+            {
+                if (StartCoroutine(RefreshNextFrames(reason)) == null)
+                    _refreshQueued = false;
+            }
+            catch (Exception ex)
+            {
+                _refreshQueued = false;
+                Logger.LogWarning("Could not start localization refresh: " + ex.Message);
+            }
         }
 
         private IEnumerator RefreshNextFrames(string reason)
         {
-            yield return null;
-            RefreshAllTexts(reason + ".NextFrame", false);
-            ApplyVideoReplacements(reason + ".NextFrame", false);
-            yield return new WaitForSeconds(0.25f);
-            RefreshAllTexts(reason + ".Delay", false);
-            ApplyVideoReplacements(reason + ".Delay", false);
-            _refreshQueued = false;
+            // Paused scenes still need to finish their UI refresh. Always
+            // release the queue even if a component disappears mid-refresh.
+            try
+            {
+                yield return null;
+                RefreshAllTexts(reason + ".NextFrame", false);
+                ApplyVideoReplacements(reason + ".NextFrame", false);
+                yield return new WaitForSecondsRealtime(0.25f);
+                RefreshAllTexts(reason + ".Delay", false);
+                ApplyVideoReplacements(reason + ".Delay", false);
+                ApprovedEndingTextures.BeforeAddressableCallback();
+            }
+            finally
+            {
+                _refreshQueued = false;
+            }
         }
 
         internal void RefreshAllTexts(string reason, bool force)
@@ -1137,6 +1172,43 @@ namespace RTLC.AmINima.RussianTranslation
             TryPatch(AccessTools.Method(typeof(Material), "SetTexture", new Type[] { typeof(string), typeof(Texture) }),
                 prefix: AccessTools.Method(typeof(TexturePatches), "MaterialSetTexturePrefix"),
                 name: "Material.SetTexture(string, Texture)");
+            PatchApprovedEndingsAddressables();
+        }
+
+        private static void BeforeLocalizationAddressableCallback()
+        {
+            ApprovedEndingTextures.BeforeAddressableCallback();
+            ApprovedCask.DiscoverLoaded();
+            ApprovedScenes.RefreshLoaded();
+        }
+
+        private void PatchApprovedEndingsAddressables()
+        {
+            bool active = false;
+            try
+            {
+                Type loader = AccessTools.TypeByName("AddressableContentLoader");
+                Type root = AccessTools.TypeByName("AddressableAssetRoot");
+                if (loader != null && root != null)
+                {
+                    MethodInfo callback = AccessTools.Method(loader, "InvokeSafely",
+                        new[] { typeof(Action<>).MakeGenericType(root), root });
+                    if (callback != null && callback.ReturnType == typeof(void))
+                    {
+                        MethodInfo prefix = AccessTools.Method(typeof(Plugin), "BeforeLocalizationAddressableCallback");
+                        TryPatch(callback, prefix: prefix, name: "AddressableContentLoader.InvokeSafely");
+                        var info = Harmony.GetPatchInfo(callback);
+                        if (info != null)
+                            foreach (var patch in info.Prefixes)
+                                if (patch.owner == PluginGuid && patch.PatchMethod == prefix) active = true;
+                    }
+                }
+            }
+            catch (Exception ex) { Logger.LogWarning("Approved endings Addressables hook: " + ex.Message); }
+            ApprovedEndingTextures.SetHookActive(active);
+            ApprovedScenes.SetHookActive(active);
+            if (!active)
+                Logger.LogWarning("Approved endings: Addressables hook unavailable; using throttled resource refresh.");
         }
 
         private void PatchVideoMethods()
@@ -1342,6 +1414,8 @@ namespace RTLC.AmINima.RussianTranslation
 
                 foreach (string asset in BundleBridge.FindFiles("text/", ".txt"))
                     LoadTextContent(BundleBridge.ReadFile(asset), asset);
+
+                LoadRelease1024Aliases();
 
                 foreach (string file in EnumerateTranslationOverlays())
                     LoadFile(file);
@@ -1762,6 +1836,39 @@ namespace RTLC.AmINima.RussianTranslation
         private static bool UseExternalTranslationFiles()
         {
             return _plugin != null && _plugin.TextDeveloperMode.Value;
+        }
+
+
+        // Exact aliases for the 1.0.24 compiled Ink text. The original bundle and all
+        // earlier exact keys remain intact. Explicit external overlays retain priority.
+        private static void LoadRelease1024Aliases()
+        {
+            const string resourceName = "RTLC.AmINima.RussianTranslation.release1024.aliases.txt";
+            try
+            {
+                byte[] bytes = new byte[8233];
+                using (Stream stream = typeof(TranslationStore).Assembly.GetManifestResourceStream(resourceName))
+                {
+                    if (stream == null || !stream.CanSeek || stream.Length != bytes.Length)
+                        throw new InvalidDataException("Release 1.0.24 alias resource missing or invalid.");
+                    int offset = 0;
+                    while (offset < bytes.Length)
+                    {
+                        int count = stream.Read(bytes, offset, bytes.Length - offset);
+                        if (count <= 0) throw new EndOfStreamException();
+                        offset += count;
+                    }
+                }
+                using (var hash = System.Security.Cryptography.SHA256.Create())
+                    if (BitConverter.ToString(hash.ComputeHash(bytes)).Replace("-", "").ToLowerInvariant() != "8a922028ab5e660bf0dc0e9fd9dcec2e564d77b85e14e5184bbb81727e762dc6")
+                        throw new InvalidDataException("Release 1.0.24 alias resource checksum mismatch.");
+                LoadTextContent(new UTF8Encoding(false, true).GetString(bytes), resourceName);
+                Plugin.Log?.LogInfo("Loaded approved 1.0.24 Ink text aliases.");
+            }
+            catch (Exception ex)
+            {
+                Plugin.Log?.LogWarning("Failed to load release 1.0.24 Ink aliases: " + ex.Message);
+            }
         }
 
         private static void LoadFile(string file)
@@ -3112,9 +3219,11 @@ namespace RTLC.AmINima.RussianTranslation
     internal static class BundleBridge
     {
         private const string BundleFileName = "rtlc.bundle";
+        private const string EmbeddedVideoBundleName = "RTLC.AmINima.RussianTranslation.rtlc-video.bundle";
         private static readonly Dictionary<string, Texture2D> Textures = new Dictionary<string, Texture2D>(StringComparer.OrdinalIgnoreCase);
         private static readonly Dictionary<string, VideoClip> Videos = new Dictionary<string, VideoClip>(StringComparer.OrdinalIgnoreCase);
         private static AssetBundle _bundle;
+        private static AssetBundle _videoBundle;
         private static string _translationText;
         private static bool _initialized;
 
@@ -3147,7 +3256,7 @@ namespace RTLC.AmINima.RussianTranslation
 
                 LoadTranslations();
                 LoadTextures();
-                LoadVideos();
+                LoadEmbeddedVideoBundle();
 
                 if (Plugin.Log != null)
                 {
@@ -3298,21 +3407,71 @@ namespace RTLC.AmINima.RussianTranslation
             }
         }
 
-        private static void LoadVideos()
+        private static void LoadEmbeddedVideoBundle()
         {
-            Videos.Clear();
-            VideoClip[] clips = _bundle.LoadAllAssets<VideoClip>();
-            for (int i = 0; i < clips.Length; i++)
+            // The DLL owns the exact release video set. A loose, older bundle must not
+            // override the embedded clips. Keep the successful bundle alive for playback.
+            AssetBundle candidate = null;
+            try
             {
-                VideoClip clip = clips[i];
-                if (clip == null || string.IsNullOrEmpty(clip.name))
+                byte[] bytes;
+                using (Stream stream = typeof(BundleBridge).Assembly.GetManifestResourceStream(EmbeddedVideoBundleName))
                 {
-                    continue;
+                    if (stream == null || stream.Length <= 0 || stream.Length > int.MaxValue)
+                        throw new InvalidDataException("Missing or invalid embedded video bundle.");
+                    bytes = new byte[(int)stream.Length];
+                    int offset = 0;
+                    while (offset < bytes.Length)
+                    {
+                        int read = stream.Read(bytes, offset, bytes.Length - offset);
+                        if (read == 0)
+                            throw new EndOfStreamException("Truncated embedded video bundle.");
+                        offset += read;
+                    }
                 }
+                candidate = AssetBundle.LoadFromMemory(bytes);
+                if (candidate == null)
+                    throw new InvalidDataException("Could not load embedded video bundle.");
 
-                Videos[NormalizeAssetName(clip.name)] = clip;
+                var expected = new HashSet<string>(StringComparer.Ordinal)
+                {
+                    "Dream_Intro", "Dream_1_FossilLife", "Dream_2_HomeJudgement", "Dream_3_EscapeMartyr"
+                };
+                var clips = candidate.LoadAllAssets<VideoClip>();
+                var verified = new Dictionary<string, VideoClip>(StringComparer.OrdinalIgnoreCase);
+                if (clips == null || clips.Length != expected.Count)
+                    throw new InvalidDataException("Expected four embedded video clips.");
+                foreach (VideoClip clip in clips)
+                {
+                    if (clip == null || !expected.Remove(clip.name))
+                        throw new InvalidDataException("Unexpected or duplicate embedded video clip.");
+                    verified.Add(clip.name, clip);
+                }
+                if (expected.Count != 0)
+                    throw new InvalidDataException("Missing embedded video clip.");
+
+                // Commit only after the complete set has been validated.
+                foreach (KeyValuePair<string, VideoClip> pair in verified)
+                    Videos.Add(pair.Key, pair.Value);
+                _videoBundle = candidate;
+                candidate = null;
+                Plugin.Log?.LogInfo("Loaded 4 embedded Russian video clips.");
+            }
+            catch (Exception ex)
+            {
+                Videos.Clear();
+                Plugin.Log?.LogWarning("Embedded video unavailable; using original videos and subtitle fallback: " + ex.Message);
+            }
+            finally
+            {
+                if (candidate != null)
+                {
+                    try { candidate.Unload(true); }
+                    catch (Exception ex) { Plugin.Log?.LogWarning("Failed to unload invalid video bundle: " + ex.Message); }
+                }
             }
         }
+
 
         private static string NormalizeAssetName(string name)
         {
@@ -3321,8 +3480,11 @@ namespace RTLC.AmINima.RussianTranslation
                 return string.Empty;
             }
 
-            string normalized = Path.GetFileNameWithoutExtension(name.Trim());
-            return string.IsNullOrEmpty(normalized) ? name.Trim() : normalized;
+            string normalized = Path.GetFileName(name.Trim());
+            foreach (string extension in new[] { ".png", ".jpg", ".jpeg", ".webm", ".mp4" })
+                if (normalized.EndsWith(extension, StringComparison.OrdinalIgnoreCase))
+                    return normalized.Substring(0, normalized.Length - extension.Length);
+            return normalized;
         }
     }
 
@@ -3398,13 +3560,20 @@ namespace RTLC.AmINima.RussianTranslation
             }
 
             VideoReplacement intro;
-            if (FullGameTables.IsAvailable && Replacements.TryGetValue("Introdreamnimafullres", out intro))
+            if (FullGameTables.IsAvailable && !Replacements.ContainsKey("Dream_Intro") &&
+                Replacements.TryGetValue("Introdreamnimafullres", out intro))
                 Replacements["Dream_Intro"] = intro;
 
             if (Plugin.Log != null)
             {
                 Plugin.Log.LogInfo("Loaded " + Replacements.Count + " translated video replacement(s) from asset bundle.");
             }
+        }
+
+        public static bool IsLocalizedClip(VideoClip clip)
+        {
+            return clip != null && Replacements.TryGetValue(NormalizeVideoName(clip.name), out VideoReplacement item) &&
+                item.Clip == clip;
         }
 
         public static void ReplaceClip(ref VideoClip clip)
@@ -3418,7 +3587,7 @@ namespace RTLC.AmINima.RussianTranslation
 
         public static int ApplyAllLoadedVideos(bool force)
         {
-            if (!_initialized || Replacements.Count == 0)
+            if (!_initialized)
             {
                 return 0;
             }
@@ -3437,7 +3606,7 @@ namespace RTLC.AmINima.RussianTranslation
 
         public static int ApplyToGameObject(GameObject root)
         {
-            if (!_initialized || Replacements.Count == 0 || root == null || !root.scene.IsValid())
+            if (!_initialized || root == null || !root.scene.IsValid())
             {
                 return 0;
             }
@@ -3461,13 +3630,16 @@ namespace RTLC.AmINima.RussianTranslation
                 return false;
             }
 
+            // Serialized players bypass the managed clip setter. Register
+            // the original even if the optional localized video is absent.
+            VideoClip original = player.clip;
+            DreamSubtitles.Track(player, original);
             int instanceId = player.GetInstanceID();
             if (!force && AppliedPlayerIds.Contains(instanceId))
             {
                 return false;
             }
 
-            VideoClip original = player.clip;
             VideoClip replacement = GetReplacementClip(original);
             if (replacement == null)
             {
@@ -3861,6 +4033,14 @@ namespace RTLC.AmINima.RussianTranslation
 
         private static Texture GetReplacementTexture(Texture2D texture)
         {
+            bool drawingCopied;
+            if (ApprovedDrawings.TryApply(texture, out drawingCopied)) return null;
+            if (ApprovedScenes.TryApply(texture, out drawingCopied)) return null;
+            if (ApprovedEndingTextures.Handles(texture))
+            {
+                ApprovedEndingTextures.Apply(texture);
+                return null; // retain the original Texture identity
+            }
             if (texture == null)
             {
                 return null;
@@ -3875,6 +4055,46 @@ namespace RTLC.AmINima.RussianTranslation
             return replacement.Texture != null ? replacement.Texture : null;
         }
 
+        // Steam 1.0.19, sharedassets2 SpriteAtlas 5012 and 5017. Limit standalone
+        // images to exact sprite/atlas pairs: e.g. Shelf also names an unrelated outline.
+        private static bool IsLocalizedAtlasSprite(Sprite sprite, TextureReplacement candidate)
+        {
+            if (candidate == null || candidate.Source != "asset bundle" || candidate.Texture == null)
+                return false;
+
+            string expectedAtlas;
+            switch (sprite.name)
+            {
+                case "Tutorial Advance Story 1":
+                case "Tutorial Filters":
+                    expectedAtlas = "sactx-0-2048x2048-DXT5|BC3-Tutorial Menu Images-97e4fb84";
+                    break;
+                case "Tutorial Advance Story 3":
+                case "Tutorial Combine words 3":
+                case "Tutorial Combine words 4":
+                    expectedAtlas = "sactx-1-2048x2048-DXT5|BC3-Tutorial Menu Images-97e4fb84";
+                    break;
+                case "Tutorial Advance Story 2":
+                    expectedAtlas = "sactx-2-2048x1024-DXT5|BC3-Tutorial Menu Images-97e4fb84";
+                    break;
+                case "Dunk Abyss Word 0 Dredge":
+                case "Dunk Abyss Word 1 Veil":
+                case "Dunk Abyss Word 2 Nemesis":
+                case "Dunk Abyss Word 3 Covet":
+                case "Dunk Abyss Word 4 Relinquishment":
+                case "Dunk Abyss Word 5 Transcendence":
+                    expectedAtlas = "sactx-0-2048x2048-DXT5|BC3-Dunk Merge Words-d17e4c7d";
+                    break;
+                default:
+                    return false;
+            }
+
+            // The localized PNG spans the untrimmed canvas, not the packed textureRect.
+            Rect box = sprite.rect;
+            return sprite.texture.name == expectedAtlas && box.x == 0f && box.y == 0f &&
+                box.width == candidate.Texture.width && box.height == candidate.Texture.height;
+        }
+
         private static Sprite GetReplacementSprite(Sprite sprite)
         {
             if (sprite == null || sprite.texture == null)
@@ -3882,13 +4102,30 @@ namespace RTLC.AmINima.RussianTranslation
                 return null;
             }
 
+            bool drawingCopied;
+            if (ApprovedDrawings.TryApply(sprite.texture, out drawingCopied)) return null;
+            if (ApprovedScenes.TryApply(sprite.texture, out drawingCopied)) return null;
+            if (ApprovedEndingTextures.Handles(sprite.texture))
+            {
+                ApprovedEndingTextures.Apply(sprite.texture);
+                return null; // retain the original Sprite, rect, pivot and native animation references
+            }
+
             TextureReplacement replacement;
-            // Bundle replacements are keyed by Texture2D name; only explicit PNG overlays may
-            // override a Sprite by its own name, which can collide with unrelated atlas sprites.
-            bool bySpriteName = Replacements.TryGetValue(NormalizeTextureName(sprite.name), out replacement)
-                && string.Equals(replacement.Source, "external file", StringComparison.OrdinalIgnoreCase);
-            if (!bySpriteName && !Replacements.TryGetValue(NormalizeTextureName(sprite.texture.name), out replacement))
-                return null;
+            // Preserve explicit overlays and direct Texture2D matches before trying atlas entries.
+            TextureReplacement named;
+            bool bySpriteName = Replacements.TryGetValue(NormalizeTextureName(sprite.name), out named)
+                && string.Equals(named.Source, "external file", StringComparison.OrdinalIgnoreCase);
+            bool fromAtlas = false;
+            if (bySpriteName)
+                replacement = named;
+            else if (!Replacements.TryGetValue(NormalizeTextureName(sprite.texture.name), out replacement))
+            {
+                if (!IsLocalizedAtlasSprite(sprite, named))
+                    return null;
+                replacement = named;
+                fromAtlas = true;
+            }
 
             if (replacement.Texture == null || replacement.Texture == sprite.texture)
             {
@@ -3923,11 +4160,18 @@ namespace RTLC.AmINima.RussianTranslation
                 sprite.border);
             replacementSprite.name = sprite.name;
             SpriteCache[cacheKey] = replacementSprite;
+            if (fromAtlas)
+                Plugin.Log?.LogInfo("Localized atlas sprite: " + sprite.name + ".");
             return replacementSprite;
         }
 
         internal static bool Apply(Texture2D texture, bool force)
         {
+            bool drawingCopied;
+            if (ApprovedDrawings.TryApply(texture, out drawingCopied)) return drawingCopied;
+            if (ApprovedScenes.TryApply(texture, out drawingCopied)) return drawingCopied;
+            if (ApprovedEndingTextures.Handles(texture))
+                return ApprovedEndingTextures.Apply(texture);
             if (texture == null)
             {
                 return false;
@@ -4131,11 +4375,9 @@ namespace RTLC.AmINima.RussianTranslation
                 normalized = normalized.Substring(0, normalized.Length - "(Clone)".Length).TrimEnd();
             }
 
-            int dot = normalized.LastIndexOf('.');
-            if (dot >= 0 && dot > Math.Max(normalized.LastIndexOf('/'), normalized.LastIndexOf('\\')))
-            {
-                normalized = normalized.Substring(0, dot);
-            }
+            foreach (string extension in new[] { ".png", ".jpg", ".jpeg" })
+                if (normalized.EndsWith(extension, StringComparison.OrdinalIgnoreCase))
+                    return normalized.Substring(0, normalized.Length - extension.Length);
 
             return normalized;
         }
@@ -4150,6 +4392,8 @@ namespace RTLC.AmINima.RussianTranslation
         private static readonly HashSet<string> ReportedUnmappedTMPFonts = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         private static readonly HashSet<string> ReportedUnmappedLegacyFonts = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         private static readonly HashSet<string> ReportedTMPReplacements = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        private static readonly ConditionalWeakTable<TMP_Text, TMP_FontAsset> CreditOriginalFonts =
+            new ConditionalWeakTable<TMP_Text, TMP_FontAsset>();
         private static TMP_FontAsset _tmpReplacement;
         private static Font _legacyReplacement;
         private static bool _replaceAllGameFonts;
@@ -4169,7 +4413,7 @@ namespace RTLC.AmINima.RussianTranslation
             LoadBundledFonts(preferredFontFile);
             LoadExternalFonts(fontsDirectory, preferredFontFile);
 
-            Plugin.Log.LogInfo("Font replacement mode: " + (_replaceAllGameFonts ? "direct same-face replacements by name; no fallback" : "fallback only") + ".");
+            Plugin.Log.LogInfo("Font replacement mode: " + (_replaceAllGameFonts ? "direct replacements by name; scoped Montserrat fallback for Russian credits" : "fallback only") + ".");
         }
 
         private static void LoadExternalFonts(string fontsDirectory, string preferredFontFile)
@@ -4219,7 +4463,7 @@ namespace RTLC.AmINima.RussianTranslation
             TMP_Text tmp = component as TMP_Text;
             if (tmp != null)
             {
-                ApplyTMP(tmp);
+                ApplyTMP(tmp, text);
                 return;
             }
 
@@ -4324,7 +4568,7 @@ namespace RTLC.AmINima.RussianTranslation
             }
         }
 
-        private static void ApplyTMP(TMP_Text text)
+        private static void ApplyTMP(TMP_Text text, string displayText)
         {
             if (_tmpReplacement == null || text == null)
             {
@@ -4335,6 +4579,8 @@ namespace RTLC.AmINima.RussianTranslation
             TMP_FontAsset replacement = GetTMPReplacement(font);
             if (_replaceAllGameFonts)
             {
+                if (TryApplyCreditFont(text, font, replacement, displayText))
+                    return;
                 if (replacement == null)
                 {
                     ReportUnmappedTMPFont(text, font);
@@ -4357,6 +4603,45 @@ namespace RTLC.AmINima.RussianTranslation
                 return;
             }
 
+        }
+
+        // Credit labels reuse a Latin-only Medium atlas. Use the incoming string
+        // (setter prefixes run before text.text changes), not a global font alias.
+        private static bool TryApplyCreditFont(TMP_Text text, TMP_FontAsset font, TMP_FontAsset replacement, string value)
+        {
+            TMP_FontAsset regular;
+            if (font == null || !TMPFontsByName.TryGetValue("MontserratRegular", out regular) || regular == null)
+                return false;
+
+            TMP_FontAsset original;
+            if (CreditOriginalFonts.TryGetValue(text, out original))
+            {
+                if (original != null && font == regular)
+                {
+                    if (!ContainsCyrillic(value))
+                    {
+                        CreditOriginalFonts.Remove(text);
+                        text.font = original;
+                    }
+                    return true;
+                }
+                CreditOriginalFonts.Remove(text); // The game changed the font itself.
+            }
+
+            if (replacement != null || font.name != "Montserrat-Medium SDF" ||
+                text.name != "Text Names" || !ContainsCyrillic(value))
+                return false;
+            Transform row = text.transform.parent;
+            if (row == null || !row.name.StartsWith("Credit Section Role & Name", StringComparison.Ordinal) ||
+                row.parent == null || row.parent.name != "Credit Container Layout Group" ||
+                row.parent.parent == null || row.parent.parent.name != "Credit Canvas")
+                return false;
+
+            CreditOriginalFonts.Add(text, font);
+            text.font = regular;
+            if (ReportedTMPReplacements.Add("RTLC:MontserratMediumCredits") && Plugin.Log != null)
+                Plugin.Log.LogInfo("Russian credits: using Montserrat Regular for Cyrillic Text Names.");
+            return true;
         }
 
         private static void ReportUnmappedTMPFont(TMP_Text text, TMP_FontAsset font)

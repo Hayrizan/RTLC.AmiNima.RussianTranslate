@@ -1,1 +1,9 @@
+* text=auto eol=lf
 localization/** whitespace=-blank-at-eol,-blank-at-eof
+*.png binary
+*.webm binary
+*.bc3 binary
+*.raw binary
+localization/Embedded/Release1024.ru.txt -text
+src/RTLC.AmINima.RussianTranslation/*.cs -text whitespace=cr-at-eol
+localization/Textures/ApprovedScenes/ApprovedScenes.Index.cs -text whitespace=cr-at-eol

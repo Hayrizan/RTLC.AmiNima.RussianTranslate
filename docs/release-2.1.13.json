@@ -1,0 +1,128 @@
+{
+  "archive": "RTLC.AmINima.RussianTranslate.2.1.13.zip",
+  "version": "2.1.13",
+  "game_version": "1.0.24",
+  "steam_build_id": 27469930,
+  "bepinex": "5.4.23.6",
+  "archive_bytes": 113924621,
+  "archive_sha256": "AD0794CCB36B4EAEAAD2CF1403C29F9FCAD0EB450A552C64023AFC618B0A3EB8",
+  "files": {
+    ".doorstop_version": {
+      "size": 5,
+      "sha256": "AAB86E1DB7618EE7D82B374862D73B7494E0267FA201410012A775DE66F5EABA"
+    },
+    "changelog.txt": {
+      "size": 872,
+      "sha256": "27280DE198D9AA0F081B2D6863C289F81E009505A832B957BF6B58DDDC652BEA"
+    },
+    "doorstop_config.ini": {
+      "size": 1460,
+      "sha256": "4D5C6DFA0F771C6A5B1B0C559ACA0BD0ECE7D08B08FFF894708DC3B73CE73CFC"
+    },
+    "winhttp.dll": {
+      "size": 26624,
+      "sha256": "0F39399EBA05DEA9419781187AE2A6B0555AFCDF1859F1319B6213BE7729013B"
+    },
+    "BepInEx/core/0Harmony.dll": {
+      "size": 204800,
+      "sha256": "1A21CC03424FC82C3DD1346905D16494536B9595AE4162228D99FB7C285C1031"
+    },
+    "BepInEx/core/0Harmony.xml": {
+      "size": 267107,
+      "sha256": "D1F02FC3ADA3A13DA307DE421225BFE56EBE24064370980979391C4BE021672F"
+    },
+    "BepInEx/core/0Harmony20.dll": {
+      "size": 112640,
+      "sha256": "EE65B412B40EAD89B1F27F8165E914AF6783F5DB49D2EF7CA0E6DE4ACA8F283F"
+    },
+    "BepInEx/core/BepInEx.dll": {
+      "size": 129024,
+      "sha256": "780F175821781C14FDC349BF214603B7BAB594AC556AECB1F6679B80248133F0"
+    },
+    "BepInEx/core/BepInEx.Harmony.dll": {
+      "size": 6656,
+      "sha256": "B937E529616BB27A0FA05162A710FEA79C82DA126E15FEC34811040C0416C4FE"
+    },
+    "BepInEx/core/BepInEx.Harmony.xml": {
+      "size": 4056,
+      "sha256": "A04FEDF08F7C81F5D01ABA6F2840A7FFCE50B79BBD24587D8DBE69AB73971D29"
+    },
+    "BepInEx/core/BepInEx.Preloader.dll": {
+      "size": 46592,
+      "sha256": "80ABC22C8D77622F1AF422686749F572A8EE6606B922B8346FE110C0F628817C"
+    },
+    "BepInEx/core/BepInEx.Preloader.xml": {
+      "size": 10230,
+      "sha256": "750278B44F796F71935FFE4CFE0FDA30F943D46EA7057D1D392B1035E6363B53"
+    },
+    "BepInEx/core/BepInEx.xml": {
+      "size": 89835,
+      "sha256": "7BA2266061B9F8A9F146218A312BFDD0D7F2B53A99A7E66C957215C6B66CA0D7"
+    },
+    "BepInEx/core/HarmonyXInterop.dll": {
+      "size": 23552,
+      "sha256": "EAFC025F3ACF7ECD9FDC18C2309885F3FEB452415D75A4F0FA058D993049B688"
+    },
+    "BepInEx/core/Mono.Cecil.dll": {
+      "size": 339456,
+      "sha256": "7AE470288FFF4A402899C254D0A76CEFEF55877F5C54F96E83C797CC5BB6E2F6"
+    },
+    "BepInEx/core/Mono.Cecil.Mdb.dll": {
+      "size": 43008,
+      "sha256": "5896D1898F616701FFF18F3B2C71E6B844D2390EF9F41E1C5FCCCE8CB27C698E"
+    },
+    "BepInEx/core/Mono.Cecil.Pdb.dll": {
+      "size": 86528,
+      "sha256": "174DB44A067F58561510AF746F3CAEB032037762C57A31C8D9EE32DB25174984"
+    },
+    "BepInEx/core/Mono.Cecil.Rocks.dll": {
+      "size": 27648,
+      "sha256": "54AC539FB5DDC8B44C0E9ACD0FCB7324F89D1A072EDF8EBC1B06DD691E3D3927"
+    },
+    "BepInEx/core/MonoMod.RuntimeDetour.dll": {
+      "size": 105984,
+      "sha256": "40E49BB314391CD7BDDC2644F8553EEBA92C194B940836B103DF16955C464E0C"
+    },
+    "BepInEx/core/MonoMod.RuntimeDetour.xml": {
+      "size": 9414,
+      "sha256": "54887808960D156550B37D602D08847607AA9E908D039F2765FB0B5E79394AA4"
+    },
+    "BepInEx/core/MonoMod.Utils.dll": {
+      "size": 187904,
+      "sha256": "9D1495F147AC93C4F81F84538C1A326E8F8A6AEFC78D6289D798F3CE1162C5E9"
+    },
+    "BepInEx/core/MonoMod.Utils.xml": {
+      "size": 78973,
+      "sha256": "0577B362023A3432D6E8D7934C5EDDC3E08FDBB19E191AF083E341562C5EDE38"
+    },
+    "BepInEx/plugins/RTLC.AmINima.RussianTranslation/RTLC.AmINima.RussianTranslation.dll": {
+      "size": 82727424,
+      "sha256": "0035EC9C3BB633314BCFFEC2D4856C85AF420FEBC0F6D2541090FAAA7E1D0CDC"
+    },
+    "BepInEx/plugins/RTLC.AmINima.RussianTranslation/rtlc-approved-textures.pack": {
+      "size": 97132032,
+      "sha256": "688352014A90CA162AA28524DFFB83D6D674D2379B62BB24DE50A48AC44FA46F"
+    },
+    "BepInEx/plugins/RTLC.AmINima.RussianTranslation/rtlc.bundle": {
+      "size": 23503048,
+      "sha256": "A913FE6BC8A5074E97BFC0A8018377D3D77258C36FBBD0935DCE6CCC311D232A"
+    },
+    "Am I Nima_Data/StreamingAssets/Audio/GeneratedSoundBanks/Windows/Media/382754809.wem": {
+      "size": 706656,
+      "sha256": "2B79906041FD64A5BC45873C5FC3F3C5D130C24605122F5C1D20EF48715B03AE"
+    },
+    "Am I Nima_Data/StreamingAssets/Audio/GeneratedSoundBanks/Windows/Media/1012993669.wem": {
+      "size": 278624,
+      "sha256": "191DF60FA87DAA82BBA97BAB065D6D00F1663EB1E22F995E0290824342BD311B"
+    },
+    "README-RU.txt": {
+      "size": 3257,
+      "sha256": "5B345E53267B13A93F69885019C7C0D41F98B68834C84F98FADCBA8ED356137E"
+    }
+  },
+  "crc_test": "PASS",
+  "extracted_sha256_test": "PASS",
+  "installed_plugin_match": "3/3",
+  "installed_loader_match": "22/22",
+  "approved_voice_match": "2/2"
+}

@@ -1,0 +1,113 @@
+[
+  {
+    "name": "Cask_Frame__5.1",
+    "png_sha256": "c0f5a788681f1d68fd9cc5d775ca623ecd232f9a312b4e9d28a0fe9e6b41982c",
+    "canvas": "frame1.png",
+    "canvas_sha256": "a6d76d12afedb186412c1864bc7033dfc21471c18ea89ab3b92c1f67a8bcc5d3",
+    "canvas_rgba_sha256": "0d5c9d257c6ecd4d864d728aad5b5078d00ad747031741737a72fc4d0e8dbd7b",
+    "canvas_bytes": 110538,
+    "sprite_pid": -5008817711652690113,
+    "clip_pptr_index": 8,
+    "mesh_offset": [
+      14.000023484026315,
+      14.999985719343385
+    ],
+    "rounded_offset": [
+      14,
+      15
+    ],
+    "max_offset_error_px": 2.348402631469071e-05,
+    "top_left": [
+      14,
+      13
+    ],
+    "size": [
+      2020,
+      1268
+    ],
+    "ppu": 42.0706672668457,
+    "full_canvas": [
+      2048,
+      1296
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "packed_settings": 65
+  },
+  {
+    "name": "Cask_Frame__5.2",
+    "png_sha256": "a0535813a452857af5546543ef6b1204f81992632b8866ed07fb6c484c3efec1",
+    "canvas": "frame2.png",
+    "canvas_sha256": "d779977100f34beee8cdbcb4653181f035c243cd1d76e8e4fd375cebfea2fb27",
+    "canvas_rgba_sha256": "4f67a3a7b1c34d72fecdf9f637eab7f0e8c3aa284106fc48935a842016025a69",
+    "canvas_bytes": 119072,
+    "sprite_pid": -7529568946015692897,
+    "clip_pptr_index": 9,
+    "mesh_offset": [
+      331.00000737391383,
+      202.9999900874427
+    ],
+    "rounded_offset": [
+      331,
+      203
+    ],
+    "max_offset_error_px": 9.912557288771495e-06,
+    "top_left": [
+      331,
+      49
+    ],
+    "size": [
+      1697,
+      1044
+    ],
+    "ppu": 42.0706672668457,
+    "full_canvas": [
+      2048,
+      1296
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "packed_settings": 65
+  },
+  {
+    "name": "Cask_Frame__5.3",
+    "png_sha256": "352e6b7dfb372b9e3db744075cf911e4d7a40858b489de364d2c10a0520bddd2",
+    "canvas": "frame3.png",
+    "canvas_sha256": "ea007f91a81f7629c7980d295acf3dbbb873d7928b7d66ec431971a9ee64f7c4",
+    "canvas_rgba_sha256": "e228d342f810ec581fd7376ecaa6aa21b6f6f182db992b21fbfc3c31e33dc2b7",
+    "canvas_bytes": 52887,
+    "sprite_pid": -5178866360462222595,
+    "clip_pptr_index": 10,
+    "mesh_offset": [
+      18.999991588192643,
+      81.00000603320223
+    ],
+    "rounded_offset": [
+      19,
+      81
+    ],
+    "max_offset_error_px": 8.4118073573336e-06,
+    "top_left": [
+      19,
+      259
+    ],
+    "size": [
+      853,
+      956
+    ],
+    "ppu": 42.0706672668457,
+    "full_canvas": [
+      2048,
+      1296
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "packed_settings": 69
+  }
+]

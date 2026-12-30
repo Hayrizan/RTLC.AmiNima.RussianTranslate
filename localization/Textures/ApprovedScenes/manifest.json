@@ -1,0 +1,257 @@
+{
+  "sha256": "3e9396962297a5738fc5d754e0f805bf0ef5d46702da8ab7c5eaff93cda33003",
+  "bytes": 10673940,
+  "count": 8,
+  "textures": [
+    {
+      "name": "BasementExploration copy",
+      "png_sha256": "8a0bac1e2c31dfed2b17d8f93366a2b3f248d67ea5d2a9040e24555c3bf9d3d1",
+      "width": 2048,
+      "height": 1152,
+      "format": 10,
+      "sprite_id": 4165,
+      "texture_id": 890,
+      "routes": [
+        {
+          "bundle": "data.unity3d",
+          "assetsfile": "sharedassets2.assets",
+          "texture_id": 890,
+          "stock_sha256": "824d890990323f733f82f0fbee4641ab46b49c16a7096065692552838cee9777"
+        },
+        {
+          "bundle": "defaultlocalgroup_assets_all_e4e2f283fab62690db2e1345644c4c0d.bundle",
+          "assetsfile": "CAB-d59cef826f463b781af5707865adda12",
+          "texture_id": -269262647765883552,
+          "stock_sha256": "824d890990323f733f82f0fbee4641ab46b49c16a7096065692552838cee9777"
+        }
+      ],
+      "offset": 0,
+      "bytes": 1179648,
+      "sha256": "e2d65cccfe9f3aac996115724761e66ce1efc901676f1ca737cb30660a332bef",
+      "preserved_unchanged": 143543,
+      "total": 147456,
+      "metric_unit": "blocks",
+      "rgb_mae": 0.10583920031785965,
+      "rgb_psnr_db": 47.66802092953529,
+      "alpha_exact": true
+    },
+    {
+      "name": "Basement_Closet_Toys",
+      "png_sha256": "0b94780f4e04130710256e06234155e6f121e2e08f2011eaf328d8dbbd0e917f",
+      "width": 2048,
+      "height": 1152,
+      "format": 10,
+      "sprite_id": 1524,
+      "texture_id": 97,
+      "routes": [
+        {
+          "bundle": "data.unity3d",
+          "assetsfile": "sharedassets2.assets",
+          "texture_id": 97,
+          "stock_sha256": "0c42c9beffb1dcaef3c568e3d4d1a4eef27e0cde99be68e1afd395c822f4d3bf"
+        },
+        {
+          "bundle": "defaultlocalgroup_assets_all_e4e2f283fab62690db2e1345644c4c0d.bundle",
+          "assetsfile": "CAB-d59cef826f463b781af5707865adda12",
+          "texture_id": 5156849410250400759,
+          "stock_sha256": "0c42c9beffb1dcaef3c568e3d4d1a4eef27e0cde99be68e1afd395c822f4d3bf"
+        }
+      ],
+      "offset": 1179648,
+      "bytes": 1179648,
+      "sha256": "e7916db4fbd88421692e33c0d974d91ee7a4eb1943d9f0f6fcae28e22f749b63",
+      "preserved_unchanged": 145522,
+      "total": 147456,
+      "metric_unit": "blocks",
+      "rgb_mae": 0.03196278214454651,
+      "rgb_psnr_db": 55.75953001341258,
+      "alpha_exact": true
+    },
+    {
+      "name": "Basement_Corkboard",
+      "png_sha256": "9b0762eb18952b566c09f07e54556906fb566deefb72f4ec2880be02589c72d1",
+      "width": 2048,
+      "height": 1152,
+      "format": 10,
+      "sprite_id": 3396,
+      "texture_id": 650,
+      "routes": [
+        {
+          "bundle": "data.unity3d",
+          "assetsfile": "sharedassets2.assets",
+          "texture_id": 650,
+          "stock_sha256": "4e79be16929a4a9837cf96ce722fbdc71b710a179ef1fb6178f314644ef3716a"
+        },
+        {
+          "bundle": "defaultlocalgroup_assets_all_e4e2f283fab62690db2e1345644c4c0d.bundle",
+          "assetsfile": "CAB-d59cef826f463b781af5707865adda12",
+          "texture_id": -4751509667031891521,
+          "stock_sha256": "4e79be16929a4a9837cf96ce722fbdc71b710a179ef1fb6178f314644ef3716a"
+        }
+      ],
+      "offset": 2359296,
+      "bytes": 1179648,
+      "sha256": "d8f1ccd5391bccfb088c831156ab2e5786b2909a2ef96dd03288ebfe78240a2a",
+      "preserved_unchanged": 27939,
+      "total": 147456,
+      "metric_unit": "blocks",
+      "rgb_mae": 0.6556834578514099,
+      "rgb_psnr_db": 45.08972223325686,
+      "alpha_exact": true
+    },
+    {
+      "name": "Bathroom_2_MirrorOpen",
+      "png_sha256": "6e08df8a131fc95b89601c42e08f8c7ba670744dfde37472429ad80a91539fb4",
+      "width": 2048,
+      "height": 1152,
+      "format": 10,
+      "sprite_id": 1642,
+      "texture_id": 140,
+      "routes": [
+        {
+          "bundle": "data.unity3d",
+          "assetsfile": "sharedassets2.assets",
+          "texture_id": 140,
+          "stock_sha256": "1556768bd20ce8bde58b96898e5599b9e7bfbd580903108c9d11e78a7de4e181"
+        },
+        {
+          "bundle": "defaultlocalgroup_assets_all_e4e2f283fab62690db2e1345644c4c0d.bundle",
+          "assetsfile": "CAB-d59cef826f463b781af5707865adda12",
+          "texture_id": 3396832560694156163,
+          "stock_sha256": "1556768bd20ce8bde58b96898e5599b9e7bfbd580903108c9d11e78a7de4e181"
+        }
+      ],
+      "offset": 3538944,
+      "bytes": 1179648,
+      "sha256": "95c42694a5892f487cc05af270b55790654871f1e2963157ac2d99a9615d99a3",
+      "preserved_unchanged": 146072,
+      "total": 147456,
+      "metric_unit": "blocks",
+      "rgb_mae": 0.051896270364522934,
+      "rgb_psnr_db": 48.683393200790505,
+      "alpha_exact": true
+    },
+    {
+      "name": "Bunker_BoardCloseup_Right",
+      "png_sha256": "662f40e24b56898ddc637f59a4dd8aa8addeef297095c278babf935c8932c7c6",
+      "width": 2048,
+      "height": 1164,
+      "format": 12,
+      "sprite_id": 2419,
+      "texture_id": 356,
+      "routes": [
+        {
+          "bundle": "data.unity3d",
+          "assetsfile": "sharedassets2.assets",
+          "texture_id": 356,
+          "stock_sha256": "47c8aac4db1d33fc86ad86188a849677cd5353aec2b500fbc5f69072b39e8c11"
+        },
+        {
+          "bundle": "defaultlocalgroup_assets_all_e4e2f283fab62690db2e1345644c4c0d.bundle",
+          "assetsfile": "CAB-d59cef826f463b781af5707865adda12",
+          "texture_id": -3578723387261113298,
+          "stock_sha256": "47c8aac4db1d33fc86ad86188a849677cd5353aec2b500fbc5f69072b39e8c11"
+        }
+      ],
+      "offset": 4718592,
+      "bytes": 2383872,
+      "sha256": "d82273642a7dc2854300189e9ad528cf3f458fabbad205d781a1c676285f08a7",
+      "preserved_unchanged": 147385,
+      "total": 148992,
+      "metric_unit": "blocks",
+      "rgb_mae": 0.029833059757947922,
+      "rgb_psnr_db": 55.4438351105986,
+      "alpha_exact": true
+    },
+    {
+      "name": "Bunker_Cans",
+      "png_sha256": "e20d99ea350ef46ab028fbb1ef2cf5275153599aa131fea6b8f6c42e9842315f",
+      "width": 2048,
+      "height": 1164,
+      "format": 12,
+      "sprite_id": 3666,
+      "texture_id": 735,
+      "routes": [
+        {
+          "bundle": "data.unity3d",
+          "assetsfile": "sharedassets2.assets",
+          "texture_id": 735,
+          "stock_sha256": "6ac30248bcb9a5adaa1d23dcb9159bfd42ea074ec40b0b9074404d9224bfedb2"
+        },
+        {
+          "bundle": "defaultlocalgroup_assets_all_e4e2f283fab62690db2e1345644c4c0d.bundle",
+          "assetsfile": "CAB-d59cef826f463b781af5707865adda12",
+          "texture_id": -597944464803999758,
+          "stock_sha256": "6ac30248bcb9a5adaa1d23dcb9159bfd42ea074ec40b0b9074404d9224bfedb2"
+        }
+      ],
+      "offset": 7102464,
+      "bytes": 2383872,
+      "sha256": "81702ca18e684bcfe55845ffcc3565226cad0707c48c73fc2173449881375ede",
+      "preserved_unchanged": 20236,
+      "total": 148992,
+      "metric_unit": "blocks",
+      "rgb_mae": 0.6039247512817383,
+      "rgb_psnr_db": 46.26090065417038,
+      "alpha_exact": true
+    },
+    {
+      "name": "calendar",
+      "png_sha256": "b23e437b229bea0fc5cda9a9ab228b410d90eef1b290415c1625a53f229938d6",
+      "width": 213,
+      "height": 177,
+      "format": 4,
+      "sprite_id": 3474,
+      "texture_id": 675,
+      "routes": [
+        {
+          "bundle": "data.unity3d",
+          "assetsfile": "sharedassets2.assets",
+          "texture_id": 675,
+          "stock_sha256": "1d806ce651dd8edbb8b7ca15aeb0fc065401ea1f1e93a5081fc17f07de3fd9d6"
+        },
+        {
+          "bundle": "defaultlocalgroup_assets_all_e4e2f283fab62690db2e1345644c4c0d.bundle",
+          "assetsfile": "CAB-d59cef826f463b781af5707865adda12",
+          "texture_id": 5111060984635885729,
+          "stock_sha256": "1d806ce651dd8edbb8b7ca15aeb0fc065401ea1f1e93a5081fc17f07de3fd9d6"
+        }
+      ],
+      "offset": 9486336,
+      "bytes": 150804,
+      "sha256": "ccbe4f7427073230d0ec7724fc2c1dc796eb1e5776fcab6abc20c021e354e899",
+      "preserved_unchanged": 37348,
+      "total": 37701,
+      "metric_unit": "pixels",
+      "rgb_mae": 0.0,
+      "rgb_psnr_db": null,
+      "alpha_exact": true
+    },
+    {
+      "name": "insidelocker_Night",
+      "png_sha256": "12d920deb615a6261248fff1d5d7d16e61ebd2f8787926a2740dcdac344a2425",
+      "width": 1920,
+      "height": 1080,
+      "format": 10,
+      "sprite_id": 3370,
+      "texture_id": 644,
+      "routes": [
+        {
+          "bundle": "data.unity3d",
+          "assetsfile": "sharedassets2.assets",
+          "texture_id": 644,
+          "stock_sha256": "af185a9f94e7374a6427bb88d1b844ee8f451574cf5fd46ca87ce90492eff428"
+        }
+      ],
+      "offset": 9637140,
+      "bytes": 1036800,
+      "sha256": "b13188038d156fbbaf5723f8722c83a1af18e11a17e5d04958885c4dd1cc4b55",
+      "preserved_unchanged": 129257,
+      "total": 129600,
+      "metric_unit": "blocks",
+      "rgb_mae": 0.004999999888241291,
+      "rgb_psnr_db": 64.38582366306075,
+      "alpha_exact": true
+    }
+  ]
+}

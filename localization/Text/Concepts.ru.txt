@@ -93,3 +93,7 @@ Human Boy=Мальчик-человек
 SQUIGGLE=Завиток
 StrangerMetempsychosis=Незнакомка
 Veggie Medley=Овощное попурри
+Heat=Жар
+Stress=Стресс
+Relinguishment=Отречение
+METEMPSYCHOSIS=Метемпсихоз
